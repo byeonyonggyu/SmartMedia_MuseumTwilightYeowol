@@ -1,0 +1,5 @@
+node_modules/
+.developer-profile/
+*.local.js
+*.local.cmd
+electron-path.local.txt

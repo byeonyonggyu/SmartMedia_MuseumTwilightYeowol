@@ -1,0 +1,46 @@
+/* Image-authored controls for exhibition and route scenes. */
+.adventure-page{--museum-command:url('./assets/museum-live-v12/panel-0.png');--museum-focus:url('./assets/museum-live-v12/panel-1.png');--museum-locked:url('./assets/museum-live-v12/panel-2.png');--museum-name:url('./assets/museum-live-v12/panel-3.png');--museum-panel:url('./assets/museum-live-v12/panel-4.png');--museum-primary:url('./assets/museum-live-v12/panel-5.png')}
+.adventure-page .atlas-header button,.adventure-page .atlas-footer button,.adventure-page .atlas-recenter,.adventure-page .concourse-desk span{border:14px solid transparent!important;border-image:var(--museum-command) 32 fill /16px!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:3px 12px;color:#f3e4c5;min-height:46px}
+.adventure-page .atlas-header button:hover,.adventure-page .atlas-footer button:hover,.adventure-page .atlas-recenter:hover{border-image-source:var(--museum-focus)!important}
+.museum-concourse .concourse-door .door-plaque{border:13px solid transparent!important;border-image:var(--museum-name) 32 fill /16px!important;background:none!important;border-radius:0!important;box-shadow:none!important;outline:none!important;height:66px!important;padding:0!important}
+.museum-concourse .concourse-door.focused .door-plaque,.museum-concourse .concourse-door:hover .door-plaque{border-image-source:var(--museum-focus)!important;outline:none!important;filter:brightness(1.13)}
+.museum-concourse .concourse-door.locked .door-plaque{border-image-source:var(--museum-locked)!important}
+.museum-concourse .door-plaque strong{top:30%!important}.museum-concourse .door-plaque em{top:72%!important}
+.photographic-gallery .map-node-detail{border:16px solid transparent!important;border-image:var(--museum-panel) 32 fill /20px!important;border-radius:0!important;background:none!important;box-shadow:none!important;width:390px;max-width:calc(100% - 36px);padding:5px 10px;align-items:center;grid-template-columns:minmax(0,1fr) 112px}
+.photographic-gallery .map-node-detail>strong{font-size:19px;margin:0;line-height:1.5}
+.photographic-gallery .map-node-detail #map-enter{border:10px solid transparent!important;border-image:var(--museum-primary) 26 fill /12px!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#f9edce!important;-webkit-text-fill-color:#f9edce!important;padding:4px;min-height:48px;min-width:0}
+.photographic-gallery .map-node-detail #map-enter:hover{filter:brightness(1.2)}
+.adventure-page .atlas-arrow{border:0!important;border-radius:0!important;background:url('./assets/museum-live-v12/panel-6.png') center/100% 100% no-repeat!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;width:62px;height:76px;padding:0!important}
+.adventure-page .atlas-arrow.next{background-image:url('./assets/museum-live-v12/panel-7.png')!important}
+.adventure-page .atlas-arrow:hover{filter:brightness(1.23)}.adventure-page .atlas-arrow:disabled{filter:grayscale(.8);opacity:.45}
+.museum-concourse .integrated-showcase>span{border:12px solid transparent!important;border-image:var(--museum-command) 32 fill /16px!important;background:none!important;border-radius:0!important;box-shadow:none!important;padding:2px 14px}
+.representative-case em{border:8px solid transparent;border-image:url('./assets/museum-live-v12/panel-3.png') 26 fill /9px;background:none!important;border-radius:0!important;padding:1px 0!important;bottom:7%!important}
+.representative-case img{object-fit:fill}
+/* Room illumination is visibly animated while the painted background stays fixed. */
+.museum-concourse .scene-light,.photographic-gallery .scene-light{inset:-12%!important;background:linear-gradient(112deg,transparent 16%,#ffe4b631 30%,#bbddff16 38%,transparent 48%,#ffe9c724 66%,transparent 75%);mix-blend-mode:screen;transform-origin:50% 0;animation:gallery-light-sweep 7.5s ease-in-out infinite alternate}
+.museum-concourse .scene-lamp,.photographic-gallery .scene-lamp{width:44%;height:66%;animation:gallery-lamp-pulse 4.1s ease-in-out infinite}
+.museum-concourse .scene-lamp.lamp-b,.photographic-gallery .scene-lamp.lamp-b{animation-duration:5.7s;animation-delay:-2.1s}
+.museum-concourse .scene-glass,.photographic-gallery .scene-glass{animation-duration:3.7s;opacity:0}
+.museum-concourse .scene-image-fog,.photographic-gallery .scene-image-fog{opacity:.12;animation:gallery-mist-slide 12s ease-in-out infinite alternate}
+.museum-concourse .scene-vignette,.photographic-gallery .scene-vignette{animation:gallery-edge-pulse 6.4s ease-in-out infinite}
+@keyframes gallery-light-sweep{from{transform:translateX(-8%) rotate(-3deg);opacity:.4}to{transform:translateX(9%) rotate(4deg);opacity:.85}}
+@keyframes gallery-lamp-pulse{0%,100%{opacity:.2;transform:rotate(-4deg)}34%{opacity:.58;transform:rotate(3deg)}47%{opacity:.33}76%{opacity:.5}}
+@keyframes gallery-mist-slide{from{transform:translateX(-7%);opacity:.07}to{transform:translateX(10%);opacity:.18}}
+@keyframes gallery-edge-pulse{0%,100%{opacity:.22}50%{opacity:.43}}
+body.scene-reduced .adventure-page .scene-atmosphere *,.adventure-page.reduced-motion .scene-atmosphere *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.adventure-page .scene-atmosphere *{animation:none!important}}
+/* All companions use their reception SD designs in fishing. */
+.fishing-character .fishing-cast-canvas{animation:none!important;transform:none!important;filter:drop-shadow(0 5px 5px #0007)}
+.fishing-character>small{display:flex;align-items:center;gap:5px;max-width:340px;font-size:10px;bottom:-13px}
+.fishing-equipped-icon{width:30px;height:30px;object-fit:contain}
+.fishing-game .minigame-header>button,.fishing-game .fishing-tools button{border:12px solid transparent!important;border-image:url('./assets/museum-live-v12/panel-0.png') 32 fill /14px!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#f4e5c9;padding:2px 9px;min-width:108px;min-height:43px;font-size:13px}
+.fishing-game .fishing-tools button:hover:not(:disabled){border-image-source:url('./assets/museum-live-v12/panel-1.png')!important}
+.fishing-game .fishing-tools button:disabled{border-image-source:url('./assets/museum-live-v12/panel-2.png')!important;opacity:.65}
+.fishing-game .fishing-guide,.fishing-game .minigame-wallet{border:13px solid transparent!important;border-image:url('./assets/museum-live-v12/panel-4.png') 32 fill /15px!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.fishing-companion-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-height:60dvh;overflow:auto}
+.fishing-companion-grid button{border:14px solid transparent!important;border-image:url('./assets/museum-live-v12/panel-4.png') 32 fill /16px!important;background:none!important;border-radius:0!important;padding:4px;min-width:0;color:#f3e5c8}
+.fishing-companion-grid button[aria-pressed=true]{border-image-source:url('./assets/museum-live-v12/panel-1.png')!important}
+.fishing-companion-grid img{width:100%;height:130px;object-fit:contain;transform:none!important}.fishing-companion-grid b{display:block}
+@media(max-width:720px){.fishing-companion-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.photographic-gallery .map-node-detail{width:auto}.adventure-page .atlas-arrow{width:46px;height:62px}}
+@media(max-height:650px){.museum-concourse .concourse-door .door-plaque{height:53px!important}.photographic-gallery .map-node-detail{top:96px;padding:2px 8px}.photographic-gallery .map-node-detail>strong{font-size:16px}}
+.chapter-atlas .map-node>small{border:9px solid transparent;border-image:var(--museum-name) 26 fill /10px;background:none!important;border-radius:0!important;padding:0 8px!important}

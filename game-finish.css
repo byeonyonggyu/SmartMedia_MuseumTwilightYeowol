@@ -1,0 +1,25 @@
+@font-face{font-family:Yeowol Chronicle;src:url('./assets/fonts/Hahmlet-VF.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:Yeowol Command;src:url('./assets/fonts/DoHyeon-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+:root{--game-title:'Yeowol Chronicle','Noto Serif KR',serif;--game-ui:'Yeowol Command','Noto Sans KR',sans-serif}
+body,button,input,select,textarea,.lobby-v2.archive-command{font-family:var(--game-ui)!important}
+h1,h2,h3,.main-character-label,.battle-chapter,.atlas-header,.relic-card strong,.dialogue-name,.npc-name,.curator-details>h2{font-family:var(--game-title)!important;font-weight:750;letter-spacing:.025em;text-shadow:0 2px 2px #000,0 0 12px #07132080}
+button{letter-spacing:.035em}button b,button span,.main-nav{font-family:var(--game-ui)}
+.turn-arena .turn-round b{font-family:var(--game-title);font-weight:800}.main-bottom-nav button,.main-side-nav button{font-size:18px!important}
+.atlas-header h1,.hub-header h1,.archive-header h1{font-size:32px}.battle-chapter h1{font-size:27px!important}.relic-card strong{font-size:15px!important;line-height:1.35}.relic-card .card-cost{font-family:var(--game-ui);font-size:30px!important}
+/* Only ornamental subtitles are removed. Combat values and skill rules stay readable. */
+.main-character-label>small,.main-character-label>p,.main-character-label>em,.main-hero-info>small,.main-hero-info>p,.battle-chapter>small,.turn-round>small,.splash-foot,.title-touch-start>small,.investigation-record,.atlas-header>div>small,.archive-header>div>small,.hub-header>div>small,.main-side-nav button>small,.main-bottom-nav button>small{display:none!important}
+.original-battle-motion{font-family:var(--game-ui)}
+
+/* Use one stage scale regardless of formation slot; compensate canvas margins. */
+.illustrated-battle .party-actor:nth-child(n){height:82%!important;--battle-size:1}
+.illustrated-battle .party-actor .battle-sprite{width:calc(100% * var(--battle-size));height:100%;margin-left:calc((1 - var(--battle-size)) * 50%);aspect-ratio:1;object-fit:contain}
+/* Keep lining numerals inside the badge at every hand size. */
+.theatre-arena .relic-card .card-cost{font-family:var(--game-title)!important;font-size:23px!important;font-weight:700!important;font-variant-numeric:lining-nums tabular-nums;line-height:1!important;display:flex;align-items:center;justify-content:center;width:29px;height:32px;padding:0;box-sizing:border-box;text-indent:0;letter-spacing:0;overflow:visible}
+@media(max-height:650px){.theatre-arena .relic-card .card-cost{font-size:20px!important;width:25px;height:28px}}
+.main-hero-name>small,.main-hero-name>p,.main-location>small,.hub-place-title>small,.hub-dock button>small,.lobby-left-rail button>small,.lobby-command-grid button>small,.lobby-secondary button>small{display:none!important}
+.main-hero-name h2{font-family:var(--game-title)!important;font-size:34px;font-weight:800}.hub-dock button strong{font-family:var(--game-ui);font-size:18px}.profile-copy strong{font-family:var(--game-title);font-weight:750}
+@media(max-height:650px){.battle-chapter h1{font-size:20px!important}.relic-card strong{font-size:12px!important}.hub-dock button strong{font-size:14px}}
+.map-node-detail #map-description,.map-node-detail #map-kind{display:none!important}.map-node-detail{gap:12px}
+.lobby-command-grid button,.lobby-command-grid button :is(span,b,strong){font-size:17px!important}.lobby-left-rail button,.lobby-left-rail button :is(span,b,strong){font-size:18px!important}.lobby-secondary button :is(span,b,strong){font-size:15px!important}
+.lobby-investigation>span>small,.main-location,.mission-card>small,.mission-card>span{display:none!important}.mission-card>strong{font-size:17px!important}.resource-pill small{font-size:16px!important}.lobby-uid{font-family:var(--game-ui);font-size:15px!important;padding:9px 14px!important}
+@media(max-height:650px){.lobby-command-grid button,.lobby-command-grid button :is(span,b,strong){font-size:14px!important}.lobby-left-rail button,.lobby-left-rail button :is(span,b,strong){font-size:15px!important}.resource-pill small{font-size:13px!important}}

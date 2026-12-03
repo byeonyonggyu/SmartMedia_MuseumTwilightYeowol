@@ -1,0 +1,14 @@
+{
+  "name": "smartmedia-museum-twilight-yeowol",
+  "productName": "박물관의 황혼 · 여월의 밤",
+  "version": "6.38.3",
+  "private": true,
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "38.8.6"
+  }
+}

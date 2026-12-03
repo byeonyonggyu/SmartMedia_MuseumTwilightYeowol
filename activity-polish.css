@@ -1,0 +1,97 @@
+/* Shared case geometry; artifact rectangles retain their earlier placement. */
+.representative-case .case-shell{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0}
+.representative-case img.case-exhibit{position:absolute;left:var(--exhibit-x);top:var(--exhibit-y);width:var(--exhibit-w);height:var(--exhibit-h);object-fit:fill;z-index:1}
+.representative-case em{z-index:3}
+/* Minigame selection retains the painted illustration; only the rim glows. */
+.activity-yard .activity-choice{border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;translate:none!important;filter:none!important;transition:none!important;padding:clamp(22px,3vw,40px)}
+.activity-yard .activity-choice.fishing,.activity-yard .activity-choice.fishing:hover{background:url('./assets/minigame-fishing-v1.png') center/cover no-repeat!important}
+.activity-yard .activity-choice.pottery,.activity-yard .activity-choice.pottery:hover{background:url('./assets/minigame-pottery-v1.png') center/cover no-repeat!important}
+.activity-yard .activity-choice::before{background:linear-gradient(transparent 35%,#06101cef)!important;transform:none!important;filter:none!important;opacity:1!important}
+.activity-yard .activity-choice::after{content:'';position:absolute;inset:0;border:22px solid transparent;border-image:url('./assets/activity-ui-v13/selection-normal.png') 60 /22px;pointer-events:none;filter:none;transition:filter .18s;z-index:2}
+.activity-yard .activity-choice:hover::after,.activity-yard .activity-choice:focus-visible::after{border-image-source:url('./assets/activity-ui-v13/selection-hover.png');filter:drop-shadow(0 0 9px #f6d792b0)}
+.activity-yard .activity-choice:hover,.activity-yard .activity-choice:focus-visible{transform:none!important;translate:none!important;filter:none!important;box-shadow:none!important;outline:none!important}
+.activity-yard>header button,.activity-yard>footer button,.pottery-game button,.rod-shop button,.minigame-result button,.activity-collection button#mini-back{border:12px solid transparent!important;border-image:url('./assets/activity-ui-v13/command-normal.png') 34 fill /14px!important;background:none!important;border-radius:0!important;box-shadow:none!important;padding:4px 12px!important;color:#f3e6cd!important;-webkit-text-fill-color:#f3e6cd!important}
+.activity-yard>header button:hover,.activity-yard>footer button:hover,.pottery-game button:hover,.rod-shop button:hover,.minigame-result button:hover{border-image-source:url('./assets/activity-ui-v13/command-hover.png')!important;transform:none!important;translate:none!important;filter:none!important}
+.pottery-game button:disabled{border-image-source:url('./assets/activity-ui-v13/command-disabled.png')!important}
+/* Fishing artwork is unobstructed: no name/rod badge beneath the actor. */
+.fishing-character>small{display:none!important}
+#modal:has(.minigame-result){border:22px solid transparent;border-image:url('./assets/activity-ui-v13/dialogue-panel.png') 45 fill /24px;background:none;box-shadow:none;border-radius:0;width:min(600px,92vw)}
+.minigame-result .result-relic{border:0;border-radius:0;background:none;box-shadow:none;font-size:52px}
+.minigame-result h3{font-size:22px;line-height:1.5;margin:12px 0}.minigame-result .actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+/* Reception buttons scale with viewport height and never swap to CSS fills. */
+.reception-hub .hub-dock{width:min(78vw,92dvh,1020px)!important;bottom:clamp(8px,1.3dvh,18px)!important;gap:clamp(4px,.8dvh,12px)!important}
+.reception-hub #hub-restore{--desk-tile:url('./assets/interface-v5/desk-restore.png')}.reception-hub #hub-quests{--desk-tile:url('./assets/interface-v5/desk-quests.png')}.reception-hub #hub-archive{--desk-tile:url('./assets/interface-v5/desk-archive.png')}.reception-hub #hub-map{--desk-tile:url('./assets/interface-v5/desk-map.png')}.reception-hub #hub-bag{--desk-tile:url('./assets/interface-v5/desk-bag.png')}.reception-hub #hub-adventure{--desk-tile:url('./assets/interface-v5/desk-adventure.png')}
+.reception-hub .hub-dock>button,.reception-hub .hub-dock>button:hover{background:var(--desk-tile) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;transform:none!important;translate:none!important;filter:none!important;clip-path:none!important;min-height:0!important;aspect-ratio:1;padding:0 3px 13%!important;transition:none!important}
+.reception-hub .hub-dock>button:hover{filter:drop-shadow(0 0 6px #d9c08d66)!important}
+.reception-hub .hub-dock>button>strong{font-size:clamp(11px,1.55dvh,17px)!important;color:#f0e1c6!important;-webkit-text-fill-color:#f0e1c6!important}
+.reception-hub .hub-location,.reception-hub .hub-location:hover:not(:disabled){border:0!important;background:url('./assets/activity-ui-v13/command-normal.png') center/100% 100% no-repeat!important;box-shadow:none!important;border-radius:0!important;transform:translate(-50%,-50%)!important;translate:none!important;min-width:0!important;width:clamp(120px,23dvh,220px);min-height:0!important;height:clamp(40px,7.5dvh,70px);padding:6px 10px!important;transition:none!important}
+.reception-hub .hub-location:hover:not(:disabled){background-image:url('./assets/activity-ui-v13/command-hover.png')!important;filter:none!important}
+.reception-hub .hub-location strong{font-size:clamp(12px,2.1dvh,20px)!important;line-height:1.2}
+.reception-hub .hub-companion{border:clamp(9px,1.5dvh,16px) solid transparent!important;border-image:url('./assets/activity-ui-v13/dialogue-panel.png') 45 fill /18px!important;background:none!important;border-radius:0!important;box-shadow:none!important;bottom:clamp(120px,18dvh,198px)!important;left:clamp(14px,2vw,28px)!important;width:min(36vw,48dvh,440px);max-width:none!important;padding:5px 9px!important;gap:8px}
+.reception-hub .hub-companion p{font-size:clamp(10px,1.25dvh,13px)!important;line-height:1.6}.reception-hub .hub-companion>span{font-size:clamp(20px,3dvh,30px)!important}
+.reception-hub .desk-main-back{top:clamp(94px,13dvh,142px)!important;min-height:0!important;height:clamp(36px,5.5dvh,52px)!important;padding:6px 18px!important;font-size:clamp(10px,1.5dvh,15px)!important}
+.reception-hub .hub-header{top:8px!important;left:12px!important;right:12px!important;border-width:clamp(12px,1.8dvh,20px)!important;border-image-width:clamp(12px,1.8dvh,20px)!important;padding:2px 12px!important;min-height:clamp(68px,9.8dvh,103px)!important;gap:12px!important}
+.reception-hub .hub-profile{min-width:0!important}.reception-hub .hub-profile-symbol{width:clamp(36px,5.6dvh,60px)!important;height:clamp(36px,5.6dvh,60px)!important}
+.reception-hub .hub-profile strong{font-size:clamp(14px,1.9dvh,20px)!important}.reception-hub .hub-place-title h1{font-size:clamp(20px,2.6dvh,28px)!important}
+.reception-hub .hub-settings{width:clamp(34px,5.6dvh,55px)!important;height:clamp(34px,5.6dvh,55px)!important;min-width:0!important}
+.reception-hub .hub-quest-fab{top:clamp(100px,15dvh,155px)!important}
+@media(max-width:650px){.reception-hub .hub-dock{width:94vw!important;gap:3px!important}.reception-hub .hub-dock>button>strong{font-size:9px!important}.reception-hub .hub-companion{width:52vw;bottom:100px!important}.activity-choices{gap:12px}.activity-yard .activity-choice strong{font-size:17px}}
+
+/* Formation art is cropped to the visible illustration, with room for the nameplate. */
+.formation-page .member-portrait{padding:clamp(45px,8vh,82px) 0 0;overflow:hidden}
+.formation-page .member-portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:scale(1.16);transform-origin:50% 100%}
+.formation-page .formation-swap{position:relative;z-index:2;align-self:center;top:-9px;min-height:36px;padding:6px 12px!important}
+.pottery-game .pottery-process{top:clamp(90px,17vh,150px);text-align:center}
+.pottery-process article,.pottery-game .craft-instruction{border:14px solid transparent;border-image:url('./assets/activity-ui-v13/dialogue-panel.png') 45 fill / 16px;background:none}
+.pottery-process article{padding:7px}
+.pottery-relic-picker{position:absolute;inset:clamp(94px,17vh,160px) 9% 100px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));align-content:start;gap:12px;padding:6px}
+.pottery-relic-picker button{min-width:0;display:grid;place-items:center;gap:3px}
+.pottery-relic-picker img{width:min(100%,110px);height:clamp(55px,13vh,115px);object-fit:contain}
+.pottery-actor{position:absolute;z-index:4;left:17%;bottom:18%;width:clamp(112px,25vh,236px);aspect-ratio:1;background:var(--potter) 0 0 / 400% 300% no-repeat;pointer-events:none;filter:drop-shadow(0 4px 5px #000a)}
+.pottery-actor[data-reaction=idle]{animation:potter-frames .85s steps(1) infinite}
+.pottery-actor[data-reaction=happy]{background-position-y:50%;animation:potter-frames .65s steps(1) both}
+.pottery-actor[data-reaction=sad]{background-position-y:100%;animation:potter-frames .65s steps(1) both}
+@keyframes potter-frames{0%{background-position-x:0}25%{background-position-x:33.333%}50%{background-position-x:66.667%}75%,100%{background-position-x:100%}}
+.pottery-relic-preview{position:absolute;left:49.5%;bottom:max(38%,calc(clamp(75px,14vh,122px) + 180px));width:min(clamp(118px,29vh,278px),calc(clamp(112px,23vh,224px) * var(--relic-aspect,1)));aspect-ratio:var(--relic-aspect,1);translate:-50% 0;pointer-events:none}
+.pottery-relic-preview>.pottery-piece,.pottery-silhouette{position:absolute;inset:0;background:var(--relic) center bottom / contain no-repeat}
+.pottery-silhouette{opacity:.22;filter:brightness(.45) drop-shadow(0 0 2px #f6dca1)}
+.pottery-piece{--x:0%;--y:0%;--tilt:0deg;clip-path:inset(calc(var(--row) * 33.3333%) 0 calc((2 - var(--row)) * 33.3333%) 0);transform:translate(var(--x),var(--y)) rotate(var(--tilt))}
+.pottery-piece.rough{--x:5%;--y:-1.6%;--tilt:3deg}
+.pottery-piece.miss{--x:-11%;--y:-4%;--tilt:-7deg}
+.pottery-piece.arriving{animation:pottery-piece-in .48s cubic-bezier(.15,.75,.25,1) both}
+@keyframes pottery-piece-in{from{opacity:.2;transform:translate(var(--x),calc(var(--y) - 26%)) rotate(var(--tilt))}to{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--tilt))}}
+.pottery-join{position:absolute;z-index:2;width:120%;aspect-ratio:1;left:-10%;top:calc((var(--row) + 1) * 33.333% - 58%);background:url('./assets/pottery-workshop/joins.webp') left center / 300% 100% no-repeat;animation:pottery-join .68s ease-out both}
+.pottery-join:is(.miss,.rough){background-position:center center}
+@keyframes pottery-join{0%{opacity:0;scale:.72}24%{opacity:1}100%{opacity:0;scale:1.17}}
+.pottery-game .craft-control{position:absolute;z-index:6;left:50%;bottom:clamp(15px,4vh,42px);translate:-50% 0;width:min(290px,70%);height:52px}
+.pottery-game .craft-control #craft-hit{position:static;display:block;width:100%;height:100%;min-width:0;transform:none!important;translate:none!important;transition:filter .13s}
+.pottery-game .craft-control #craft-hit:is(:hover,:focus-visible,:active,:disabled){border-image-source:url('./assets/activity-ui-v13/command-hover.png')!important;filter:brightness(1.22) drop-shadow(0 0 9px #ffcc7188)!important;opacity:1}
+.pottery-game .craft-control #craft-hit:active{filter:brightness(1.42) drop-shadow(0 0 14px #ffe798b8)!important}
+body #modal:has(.pottery-result){background:none!important;border:0!important;border-image:none!important;padding:0!important;box-shadow:none!important}
+body #modal:has(.pottery-result) #modal-content{padding:0;background:none!important;border:0!important;box-shadow:none!important}
+#modal .pottery-result{padding:clamp(16px,4vh,32px);border:22px solid transparent;border-image:url('./assets/activity-ui-v13/dialogue-panel.png') 45 fill / 24px}
+#modal .pottery-result .result-relic{display:grid;place-items:center;width:110px;height:100px;margin:0 auto 8px}
+#modal .pottery-result .result-relic img{width:100%;height:100%;object-fit:contain}
+#modal .pottery-result .broken-pottery{background:url('./assets/pottery-workshop/joins.webp') right center / 300% 100% no-repeat}
+body #modal .pottery-result .actions button{background:none!important;border:12px solid transparent!important;border-image:url('./assets/activity-ui-v13/command-normal.png') 34 fill / 14px!important}
+body #modal .pottery-result .actions button:hover{border-image-source:url('./assets/activity-ui-v13/command-hover.png')!important}
+@media(max-width:700px){.pottery-actor{left:4%;bottom:20%}.pottery-grades{left:5%;right:5%;gap:4px}.pottery-relic-picker{inset-inline:4%;grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}}
+@media(prefers-reduced-motion:reduce){.pottery-actor,.pottery-piece.arriving,.pottery-join{animation:none}}
+.pottery-game.play .craft-instruction{box-sizing:border-box;bottom:clamp(75px,14vh,122px);width:min(560px,68%);min-height:80px}
+.pottery-game.play .craft-meter{bottom:calc(clamp(75px,14vh,122px) + 143px)}
+.pottery-game.play .pottery-actor{left:clamp(8px,calc(24vw - 20vh),19vw)}
+body #modal:has(.restoration-research){width:min(940px,94vw)}
+.restoration-research>p{color:#d6cbb6;max-width:63ch}
+.research-exhibits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0}
+.research-exhibit{display:grid;grid-template-columns:clamp(65px,9vw,95px) minmax(0,1fr);align-items:center;gap:5px 11px;padding:7px 12px;border:10px solid transparent;border-image:var(--ui-panel) 70 fill / 11px}
+.research-exhibit>img{grid-row:1/3;width:100%;height:74px;object-fit:contain;filter:drop-shadow(0 5px 6px #050609aa)}
+.research-exhibit.complete>img{filter:drop-shadow(0 3px 8px #debf7350)}
+.research-exhibit h3{font-size:clamp(14px,2vw,19px);margin:3px 0;color:#f1dbab}
+.research-exhibit span,.research-exhibit small{font-size:12px;color:#d1c4ad}
+.research-exhibit progress{display:block;width:100%;height:7px;accent-color:#d7ad68;margin-top:5px}
+.research-exhibit button{min-width:0;min-height:30px;font-size:11px;padding:3px 8px}
+.quest-source-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.quest-source-tabs [aria-pressed=true]{filter:brightness(1.35);outline:1px solid #e4bc77;outline-offset:-3px}
+.conversation-artifact.finale-artifact{object-fit:contain;background:none!important;filter:drop-shadow(0 0 18px #efc87a59)}
+.epilogue-light{display:block;width:min(170px,30vw);height:130px;object-fit:contain;margin:0 auto 10px;filter:drop-shadow(0 0 22px #f5d28b66)}
+@media(max-width:690px){.research-exhibits{grid-template-columns:1fr}.research-exhibit>img{height:66px}}

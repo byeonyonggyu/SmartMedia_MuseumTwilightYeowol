@@ -1,0 +1,207 @@
+{
+  "stage": 2,
+  "name": "수석전시실",
+  "theme": "억겁의 풍화 · 산수의 미로",
+  "nodes": [
+    {
+      "level": 1,
+      "name": "풍화의 입구",
+      "kind": "battle",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "풍화의 입구에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 2
+    },
+    {
+      "level": 2,
+      "name": "작은 산수",
+      "kind": "research",
+      "observation": 0,
+      "rule": "돌의 중압",
+      "description": "작은 산수에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 2
+    },
+    {
+      "level": 3,
+      "name": "돌을 보는 시선",
+      "kind": "story",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "돌을 보는 시선에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "전시 목록 뒤에서 누군가의 메모를 발견했다. 작은 돌 안에 산과 강이 깃들고, 억겁의 시간이 무게를 얻습니다. 흐르지 못한 물길을 다시 이어 주세요.",
+      "reward": 2
+    },
+    {
+      "level": 4,
+      "name": "물길의 경계",
+      "kind": "battle",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "물길의 경계에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 2
+    },
+    {
+      "level": 5,
+      "name": "이끼 거석수",
+      "kind": "elite",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "이끼 거석수에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 6
+    },
+    {
+      "level": 6,
+      "name": "연못 쉼터",
+      "kind": "rest",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "연못 쉼터에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 2
+    },
+    {
+      "level": 7,
+      "name": "무게의 회랑",
+      "kind": "battle",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "무게의 회랑에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 2
+    },
+    {
+      "level": 8,
+      "name": "폭포석의 골",
+      "kind": "research",
+      "observation": 1,
+      "rule": "돌의 중압",
+      "description": "폭포석의 골에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 2
+    },
+    {
+      "level": 9,
+      "name": "한 방울의 시간",
+      "kind": "story",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "한 방울의 시간에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 2
+    },
+    {
+      "level": 10,
+      "name": "지층 파쇄 집게수 · 중간보스",
+      "kind": "elite",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "전시관의 길목을 지키는 중간보스를 제압하세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 6
+    },
+    {
+      "level": 11,
+      "name": "돌의 휴식",
+      "kind": "rest",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "돌의 휴식에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 2
+    },
+    {
+      "level": 12,
+      "name": "비틀린 중력",
+      "kind": "battle",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "비틀린 중력에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 2
+    },
+    {
+      "level": 13,
+      "name": "수석의 윤곽",
+      "kind": "research",
+      "observation": 2,
+      "rule": "돌의 중압",
+      "description": "수석의 윤곽에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 2
+    },
+    {
+      "level": 14,
+      "name": "흐르는 전시 조명",
+      "kind": "seal",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "흐르는 전시 조명에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 2
+    },
+    {
+      "level": 15,
+      "name": "수호자의 전령",
+      "kind": "battle",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "억겁의 풍화 · 산수의 미로의 깊은 기억을 따라 수호자에게 향합니다.",
+      "story": "유물에 깃든 기억들이 하나의 길로 모였습니다. 오래된 약속을 되새기며 마지막 전시대를 향합니다.",
+      "reward": 3
+    },
+    {
+      "level": 16,
+      "name": "도록에 남은 이야기",
+      "kind": "story",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "억겁의 풍화 · 산수의 미로의 깊은 기억을 따라 수호자에게 향합니다.",
+      "story": "유물에 깃든 기억들이 하나의 길로 모였습니다. 오래된 약속을 되새기며 마지막 전시대를 향합니다.",
+      "reward": 3
+    },
+    {
+      "level": 17,
+      "name": "기억의 최후 보루",
+      "kind": "elite",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "억겁의 풍화 · 산수의 미로의 깊은 기억을 따라 수호자에게 향합니다.",
+      "story": "유물에 깃든 기억들이 하나의 길로 모였습니다. 오래된 약속을 되새기며 마지막 전시대를 향합니다.",
+      "reward": 7
+    },
+    {
+      "level": 18,
+      "name": "마지막 복원 쉼터",
+      "kind": "rest",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "억겁의 풍화 · 산수의 미로의 깊은 기억을 따라 수호자에게 향합니다.",
+      "story": "유물에 깃든 기억들이 하나의 길로 모였습니다. 오래된 약속을 되새기며 마지막 전시대를 향합니다.",
+      "reward": 3
+    },
+    {
+      "level": 19,
+      "name": "수호자의 문",
+      "kind": "seal",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "억겁의 풍화 · 산수의 미로의 깊은 기억을 따라 수호자에게 향합니다.",
+      "story": "유물에 깃든 기억들이 하나의 길로 모였습니다. 오래된 약속을 되새기며 마지막 전시대를 향합니다.",
+      "reward": 3
+    },
+    {
+      "level": 20,
+      "name": "천년의 수석령",
+      "kind": "boss",
+      "observation": null,
+      "rule": "돌의 중압",
+      "description": "천년의 수석령에 남은 산수경석의 기억을 이어 주세요.",
+      "story": "빈 전시대 앞에 관람객의 글이 남아 있다. “오래된 물건을 보고 나니, 누군가의 하루를 만난 것 같아요.”",
+      "reward": 14
+    }
+  ]
+}

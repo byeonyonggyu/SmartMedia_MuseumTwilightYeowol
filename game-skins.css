@@ -1,0 +1,90 @@
+/* Image-backed museum command UI. Labels and controls remain native for input. */
+:root{--ui-panel:url('./assets/interface-v5/panel.png');--ui-frame:url('./assets/interface-v5/frame.png');--ui-frame-active:url('./assets/interface-v5/frame-active.png');--ui-frame-locked:url('./assets/interface-v5/frame-locked.png');--ui-command:url('./assets/interface-v5/command.png');--ui-command-active:url('./assets/interface-v5/command-active.png')}
+#modal:has(.party-replace),#modal:has(.assistant-picker),#modal:has(.equipment-picker){width:min(1100px,95vw);padding:0;border:0;background:transparent;box-shadow:none;overflow:visible}
+.party-replace,.assistant-picker,.equipment-picker{box-sizing:border-box;border:30px solid transparent;border-image:var(--ui-panel) 70 fill / 30px;background:none;padding:16px 20px 20px;max-height:88vh;overflow:auto;box-shadow:0 20px 75px #000a}
+.party-replace>h2,.assistant-picker>h2,.equipment-picker h2{margin:0 0 24px;text-align:left;font-size:28px!important;letter-spacing:.08em}
+.party-replace>small,.party-replace>p,.assistant-picker>small,.assistant-picker>p{display:none}
+.party-replace-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;padding:0 0 18px}
+.party-replace-grid button,.assistant-slider article,.equipment-choices>button{border:20px solid transparent;border-image:var(--ui-frame) 55 fill / 20px;border-radius:0;background:none;box-shadow:none;padding:8px;min-width:0;position:relative}
+.party-replace-grid button:not(:disabled):hover,.party-replace-grid button:not(:disabled):focus-visible,.assistant-slider article:has([aria-pressed=true]),.assistant-slider article:hover{border-image-source:var(--ui-frame-active);transform:translateY(-3px);filter:none;box-shadow:0 0 18px #55c5de33}
+.party-replace-grid button:disabled{border-image-source:var(--ui-frame-locked);opacity:.75;filter:none;cursor:not-allowed}
+.party-replace-grid button .party-face{display:block;width:100%;height:180px;overflow:hidden;background:none;border:0;box-shadow:none;border-radius:0}
+.party-replace-grid .party-face img{width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:none;filter:drop-shadow(0 6px 8px #0009)}
+.party-replace-grid button:disabled .party-face img{filter:grayscale(1) brightness(.45)}
+.party-replace-grid button>b,.assistant-slider [data-assistant]>b{display:block;color:#efe2c8;font:700 19px var(--game-title);text-align:center;margin:8px 0 6px}
+.party-replace-grid button>small{display:block;color:#a4c4cc;font:14px var(--game-ui);text-align:center}
+.assistant-slider{display:flex;gap:16px;overflow:auto;padding:4px 2px 20px;scroll-snap-type:x mandatory}
+.assistant-slider article{flex:0 0 185px;scroll-snap-align:start}
+.assistant-slider [data-assistant]{display:block;border:0;background:none;box-shadow:none;width:100%;padding:0;transform:none!important}
+.assistant-slider [data-assistant] img{height:235px;max-height:none;width:100%;object-fit:contain;object-position:center bottom}
+.assistant-slider [data-assistant]>small{display:none}
+.assistant-slider [data-favorite]{position:absolute;right:6px;top:5px;border:0;background:#091320b3;color:#e2c891;box-shadow:none;font-size:22px;padding:6px;border-radius:50%}
+.party-replace>button[data-close],.assistant-picker>button[data-close],.equipment-picker button[data-close],.formation-swap,.gallery-actions>button,.formation-summary>button,.desk-main-back{border:0!important;border-radius:0!important;background:var(--ui-command) center/100% 100% no-repeat!important;box-shadow:none!important;color:#eadbc0!important;min-height:48px;padding:12px 24px!important}
+.party-replace>button[data-close]:hover,.assistant-picker>button[data-close]:hover,.formation-swap:hover,.gallery-actions>button:hover,.desk-main-back:hover{background-image:var(--ui-command-active)!important;filter:brightness(1.15)}
+.formation-page .member-column,.formation-summary{border:25px solid transparent;border-image:var(--ui-panel) 70 fill / 25px;background:none;border-radius:0;box-shadow:none;padding:10px}
+.formation-page .member-column header{border:0}.formation-page .member-portrait{background:none;border:0;box-shadow:none}
+.formation-page .member-portrait img{object-fit:contain;object-position:center bottom}.formation-swap{font-size:17px}
+.reception-hub .hub-header{border:25px solid transparent;border-image:var(--ui-panel) 70 fill / 25px;background:none;box-shadow:none;border-radius:0;left:18px;right:18px;top:12px;padding:8px 18px;gap:20px;min-height:92px}
+.reception-hub .hub-profile{border:0;background:none;box-shadow:none;min-width:220px}
+.reception-hub .hub-profile-symbol{font-size:0;width:62px;height:62px;border:0;border-radius:0;background:var(--desk-portrait) center/contain no-repeat;box-shadow:none}
+.reception-hub .hub-profile small,.reception-hub .hub-profile div>span,.hub-save-note,.hub-ground-hint{display:none!important}
+.reception-hub .hub-profile strong{font:700 21px var(--game-title);color:#eadcc2}
+.reception-hub .hub-place-title h1{font-size:28px}.reception-hub .hub-settings{font-size:0;width:55px;height:55px;min-width:55px;border:0;border-radius:0;box-shadow:none;background:url('./assets/interface-v5/settings.png') center/contain no-repeat;padding:0}.reception-hub .hub-settings span{display:none}
+.reception-hub .hub-dock{left:50%;right:auto;transform:translateX(-50%);bottom:18px;width:min(1020px,90%);display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+.reception-hub .hub-dock button{display:flex;align-items:center;justify-content:flex-end;flex-direction:column;aspect-ratio:1;min-height:0;border:0;border-radius:0;box-shadow:none;background-size:100% 100%;background-position:center;background-repeat:no-repeat;background-color:transparent;padding:0 4px 13%!important;position:relative;transition:filter .15s,translate .15s}
+.reception-hub .hub-dock button:hover{filter:brightness(1.35);translate:0 -5px;transform:none;box-shadow:0 0 20px #72d9e326}
+.reception-hub .hub-dock button>span,.reception-hub .hub-dock button>small{display:none!important}.reception-hub .hub-dock button>strong{font:16px var(--game-ui);color:#eadbc4;text-shadow:0 2px 3px #000;white-space:nowrap}
+#hub-restore{background-image:url('./assets/interface-v5/desk-restore.png')}#hub-quests{background-image:url('./assets/interface-v5/desk-quests.png')}#hub-archive{background-image:url('./assets/interface-v5/desk-archive.png')}#hub-map{background-image:url('./assets/interface-v5/desk-map.png')}#hub-bag{background-image:url('./assets/interface-v5/desk-bag.png')}#hub-adventure{background-image:url('./assets/interface-v5/desk-adventure.png')}
+.reception-hub .hub-location{border:0;background:var(--ui-command) center/100% 100% no-repeat;box-shadow:none;border-radius:0;min-width:165px;min-height:52px;padding:15px 22px}.reception-hub .hub-location small{display:none}.reception-hub .hub-location strong{font:18px var(--game-ui);color:#ece1c9}
+.reception-hub .hub-location:hover{background-image:var(--ui-command-active)}.reception-hub .desk-main-back{left:28px;top:142px;z-index:8}.reception-hub .hub-companion{bottom:190px}.reception-hub .hub-quest-fab{top:155px}
+@media(max-height:650px){.reception-hub .hub-header{top:4px;min-height:74px;padding:2px 10px;border-width:18px;border-image-width:18px}.reception-hub .hub-place-title h1{font-size:22px}.reception-hub .hub-profile-symbol{width:42px;height:42px}.reception-hub .hub-dock{width:min(810px,88%);bottom:8px;gap:8px}.reception-hub .hub-dock button>strong{font-size:13px}.reception-hub .desk-main-back{top:106px;min-height:36px}.reception-hub .hub-companion{bottom:145px}.reception-hub .hub-quest-fab{top:115px}.party-replace,.assistant-picker,.equipment-picker{max-height:94vh;border-width:20px;padding:10px}.party-replace-grid button .party-face{height:130px}.assistant-slider [data-assistant] img{height:165px}.assistant-slider article{flex-basis:150px}.party-replace>h2,.assistant-picker>h2{margin-bottom:12px;font-size:23px!important}}
+@media(max-width:720px){.party-replace-grid{grid-template-columns:repeat(3,1fr);gap:5px}.party-replace-grid button{padding:3px;border-width:12px;border-image-width:12px}.party-replace-grid button .party-face{height:115px}.reception-hub .hub-dock{width:96%;gap:3px}.reception-hub .hub-dock button>strong{font-size:11px}.reception-hub .hub-profile{min-width:0}.reception-hub .hub-profile-symbol{display:none}.reception-hub .hub-location{min-width:120px;padding:10px;font-size:13px}}
+.party-replace-grid button,.assistant-slider article{border-image-slice:150}
+.reception-hub .hub-dock button{clip-path:polygon(6% 0,94% 0,100% 6%,100% 94%,94% 100%,6% 100%,0 94%,0 6%)}
+/* Override older shared gold-button and fixed-height card rules. */
+.reception-hub #hub-adventure,.reception-hub #hub-adventure:hover{background:url('./assets/interface-v5/desk-adventure.png') center/100% 100% no-repeat!important;color:#eadbc4!important;-webkit-text-fill-color:#eadbc4!important}
+.reception-hub #hub-adventure>strong{-webkit-text-fill-color:#eadbc4!important}
+.assistant-slider [data-assistant]{height:auto!important;min-height:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+.assistant-slider article{height:auto!important;min-height:0;overflow:visible!important}
+.assistant-slider article:not(:has([aria-pressed=true])){border-image-source:var(--ui-frame)}
+.assistant-slider article:not(:has([aria-pressed=true])):hover{filter:brightness(1.15)}
+.assistant-slider [data-favorite]{border-image:none!important;z-index:3}
+.party-replace>button[data-close],.assistant-picker>button[data-close],.equipment-picker button[data-close],.formation-swap,.gallery-actions>button,.formation-summary>button,.desk-main-back{border-image:none!important;background-image:var(--ui-command)!important}
+.party-replace>button[data-close],.assistant-picker>button[data-close]{display:block;margin:18px 0 0 auto;min-width:140px}
+.reception-hub .hub-header{border-width:18px;border-image-width:18px;min-height:84px;padding:4px 18px}.reception-hub .hub-profile{padding:0}.reception-hub .hub-profile-symbol{width:50px;height:50px}.reception-hub .desk-main-back{top:118px}.reception-hub .hub-quest-fab{top:123px}
+@media(max-height:650px){.reception-hub .hub-header{border-width:14px;border-image-width:14px;min-height:65px;padding:2px 12px}.reception-hub .hub-profile-symbol{width:38px;height:38px}.reception-hub .desk-main-back{top:90px}.reception-hub .hub-quest-fab{top:95px}}
+/* Retire inherited portrait decorations inside the new selection skin. */
+.party-replace-grid>button,.assistant-slider>article{background:none!important;border:20px solid transparent!important;border-image:var(--ui-frame) 150 fill /20px!important;border-radius:0!important;box-shadow:none!important}
+.party-replace-grid>button:disabled{border-image-source:var(--ui-frame-locked)!important}
+.party-replace-grid>button:not(:disabled):hover,.assistant-slider>article:has([aria-pressed=true]){border-image-source:var(--ui-frame-active)!important}
+.assistant-slider>article:not(:has([aria-pressed=true])){border-image-source:var(--ui-frame)!important}
+.assistant-slider [data-assistant]::before,.assistant-slider [data-assistant]::after,.party-replace-grid>button::before,.party-replace-grid>button::after,.party-face::before,.party-face::after{content:none!important;display:none!important}
+.party-replace-grid .party-face{background:none!important;border:0!important;border-image:none!important;box-shadow:none!important;height:165px!important;width:100%!important;border-radius:0!important}
+.party-replace-grid .party-face img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important}
+.assistant-slider [data-assistant] img{height:180px!important;object-fit:contain!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important}
+.assistant-slider [data-assistant]>b{margin-top:12px}.assistant-slider [data-assistant]>small{display:none!important}
+.equipment-picker-grid>.equipment-option{border:16px solid transparent!important;border-image:var(--ui-frame) 100 fill /16px!important;background:none!important;border-radius:0;box-shadow:none!important}
+.equipment-picker-grid>.equipment-option:disabled{border-image-source:var(--ui-frame-locked)!important;opacity:.75}.equipment-picker-grid>.equipment-option.equipped{border-image-source:var(--ui-frame-active)!important}
+.equipment-picker>small,.equipment-picker>p{display:none}.equipment-filter select{border:0;border-radius:0;background:var(--ui-command) center/100% 100% no-repeat;color:#eadcc4;padding:12px 26px;appearance:auto}
+@media(max-height:650px){.party-replace-grid .party-face{height:125px!important}.assistant-slider [data-assistant] img{height:135px!important}}
+/* Scoped priority over the former global #modal brass-button skin. */
+body #modal .assistant-picker .assistant-slider button[data-assistant]{width:100%!important;max-width:none!important;height:auto!important;background:none!important;border:0!important;border-image:none!important;box-shadow:none!important}
+body #modal .assistant-picker .assistant-slider button[data-favorite]{background:#091320d9!important;background-size:100% 100%!important;border-image:none!important;box-shadow:none!important;border:0!important;border-radius:50%!important}
+
+/* Lobby selection previews the illustration that will actually be displayed. */
+body #modal:has(.assistant-picker){width:min(960px,94vw)}
+body #modal .assistant-picker>small,body #modal .assistant-picker>p{display:none}
+body #modal .assistant-picker .assistant-slider{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-height:65dvh;overflow:auto;scroll-snap-type:none}
+body #modal .assistant-picker .assistant-slider article{min-width:0;width:auto}
+body #modal .assistant-picker .assistant-art{display:block;width:100%;height:clamp(190px,32dvh,310px);overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#34526366,transparent 72%)}
+body #modal .assistant-picker .assistant-art img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;transform:none!important}
+body #modal .assistant-picker [data-assistant]>b{margin:8px 0 0;font-size:19px}
+@media(max-width:650px){body #modal .assistant-picker .assistant-slider{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body #modal .party-replace .party-replace-grid>button{width:100%!important;min-width:0!important;max-width:none!important;background:none!important;border:20px solid transparent!important;border-image:var(--ui-frame) 150 fill /20px!important;box-shadow:none!important}
+body #modal .party-replace .party-replace-grid>button:disabled{border-image-source:var(--ui-frame-locked)!important}
+body #modal .party-replace .party-replace-grid>button:not(:disabled):hover{border-image-source:var(--ui-frame-active)!important}
+body #modal .party-replace>button[data-close],body #modal .assistant-picker>button[data-close],body #modal .equipment-picker button[data-close]{background:var(--ui-command) center/100% 100% no-repeat!important;border:0!important;border-image:none!important;box-shadow:none!important}
+body #modal .equipment-picker .equipment-picker-grid>button{background:none!important;border:16px solid transparent!important;border-image:var(--ui-frame) 100 fill /16px!important;box-shadow:none!important}
+body #modal .equipment-picker .equipment-picker-grid>button:disabled{border-image-source:var(--ui-frame-locked)!important}
+body #modal .equipment-picker .equipment-picker-grid>button.equipped{border-image-source:var(--ui-frame-active)!important}
+@media(max-height:650px){body #modal .party-replace .party-replace-grid>button{border-width:14px!important;border-image-width:14px!important;padding:5px!important}}

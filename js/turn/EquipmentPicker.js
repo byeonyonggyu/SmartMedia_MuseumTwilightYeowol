@@ -1,0 +1,11 @@
+import {MUSEUM_ITEMS,ITEM_BY_ID,ITEM_GRADES} from '../data/MuseumItems.js';
+import {STAGES} from '../data/stages.js';
+import {CHARACTERS} from '../data/campaign.js';
+import {freshCollection,equipMuseumItem,equipmentOwner,effectText} from '../rpg/MuseumCollection.js';
+export function showEquipmentPicker(r,owner,slot=0,stage='all'){
+ const c=r.data.museumCollection??=freshCollection(),current=(slot===0?c.equipped:c.secondaryEquipped)?.[owner],items=MUSEUM_ITEMS.filter(x=>stage==='all'||x.stage===Number(stage)),name=CHARACTERS.find(x=>x.id===owner)?.name;
+ r.game.dialog(`<section class="equipment-picker"><small>RESTORED EQUIPMENT · SLOT ${slot+1}</small><h2>${name} · 유물 장비 ${slot+1}</h2><p>복원한 유물을 직접 장착합니다. 두 장비의 효과는 합산됩니다. 진행 중인 전투는 기존 장비를 유지하고, 변경 장비는 새 전투부터 적용됩니다.</p><label class="equipment-filter">전시관 <select id="equipment-gallery"><option value="all">전체 전시관</option>${STAGES.slice(0,5).map((x,i)=>`<option value="${i}" ${String(i)===String(stage)?'selected':''}>${x.name}</option>`).join('')}</select></label><div class="equipment-picker-grid">${items.map(x=>{const restored=c.restored.includes(x.id),wearer=equipmentOwner(c,x.id),here=current===x.id;return `<button data-gear="${x.id}" class="equipment-option ${here?'equipped':''}" style="--grade:${ITEM_GRADES[x.grade].color}" ${!restored||wearer?'disabled':''}><img src="${x.icon}" alt=""><span><b>${x.grade} · ${x.name}</b><small>${effectText(x)}</small><em>${here?'현재 슬롯 장착':wearer?(CHARACTERS.find(h=>h.id===wearer)?.name||wearer)+' 장착 중':restored?'장착 가능':`미복원 · 조각 ${c.fragments[x.id]||0}/6`}</em></span></button>`;}).join('')}</div><footer>${current?'<button id="equipment-remove">이 슬롯 장착 해제</button>':''}<button data-close>돌아가기</button></footer></section>`);
+ document.getElementById('equipment-gallery').onchange=e=>showEquipmentPicker(r,owner,slot,e.target.value);
+ const equip=id=>r.run(async()=>{equipMuseumItem(c,owner,id,false,slot);if(id)r.event?.('equip-exhibit','gear');await r.save('formation-equipment');r.game.closeDialog();r.roster.formation();r.game.toast(id?ITEM_BY_ID[id].name+' 장착 완료':'유물 장비 장착 해제');});
+ document.querySelectorAll('[data-gear]').forEach(b=>b.onclick=()=>equip(b.dataset.gear));const remove=document.getElementById('equipment-remove');if(remove)remove.onclick=()=>equip(null);
+}

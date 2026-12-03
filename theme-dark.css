@@ -1,0 +1,220 @@
+/* Unified nocturnal UI palette. The title screen is the visual reference. */
+@font-face{
+  font-family:'Yeowol Myeongjo';
+  src:url('./assets/fonts/NotoSerifKR-VF.ttf') format('truetype');
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+}
+:root{
+  --bg:#080c15;
+  --panel:#111725;
+  --text:#e7e3db;
+  --muted:#9299a7;
+  --gold:#bda56f;
+  --line:#b8a16a38;
+  --mint:#83bdb6;
+  --violet:#8983bd;
+}
+
+body,button,input,select,textarea{
+  font-family:'Yeowol Myeongjo','Noto Serif KR','Batang',serif;
+  font-optical-sizing:auto;
+  font-kerning:normal;
+  word-break:keep-all;
+}
+.splash-scene,.title-main-menu button span,.title-utility span{
+  font-family:'Yeowol Myeongjo','Noto Serif KR','Batang',serif;
+}
+
+body:not([data-scene="splash"]){
+  background:radial-gradient(ellipse at 50% 0,#171b2b 0,#080c15 68%);
+  color:var(--text);
+  font-family:'Yeowol Myeongjo','Noto Serif KR','Batang',serif;
+  font-weight:450;
+}
+
+/* Darken scene artwork without reducing character or effect clarity. */
+body:not([data-scene="splash"]) #screen>section{
+  box-shadow:inset 0 0 0 100vmax #05091418,inset 0 0 170px #02050db8;
+}
+.lobby-v2.archive-command{
+  box-shadow:inset 0 0 0 100vmax #0509143d,inset 0 0 180px #02050dc9;
+}
+.turn-arena .turn-backdrop{filter:brightness(.76) saturate(.88) contrast(1.05)}
+.chronicle-page,.formation-page,.rpg-page,.reception-hub{
+  background-color:#080d17!important;
+}
+
+/* Shared panels and dialogs use blue-black glass instead of bright grey. */
+dialog,#modal-content,.card,.story,.slot-card,.chapter-tile,.route-node,
+.formation-layout>*,.roster-panel,.roster-detail,.awakening-panel,.museum-shop,
+.settings-panel,.assistant-picker,.hub-quest-panel{
+  background-color:#0d1421!important;
+  border-color:#98865a55!important;
+  box-shadow:inset 0 1px #d9c58b18,0 18px 55px #000b!important;
+}
+dialog::backdrop{background:#02050bd6;backdrop-filter:blur(7px) brightness(.6)}
+
+button:not(.primary):not(.party-actor):not(.enemy-actor):not(.curator-desk-npc){background-color:#111827;color:#ddd9d1;border-color:#95845b48}
+button:hover:not(:disabled):not(.primary):not(.party-actor):not(.enemy-actor):not(.curator-desk-npc){background-color:#1b2332;filter:brightness(1.04)}
+button.primary{background:linear-gradient(120deg,#b9a06c,#8d784f);color:#111522;box-shadow:0 5px 22px #0008}
+button.primary:hover{background:linear-gradient(120deg,#cbb27a,#9c865a)}
+
+/* Combatants are transparent stage objects, never UI cards. */
+.theatre-arena .party-actor,
+.theatre-arena .enemy-actor,
+.theatre-arena .party-actor:hover:not(:disabled),
+.theatre-arena .enemy-actor:hover:not(:disabled){
+  background:transparent!important;
+  background-color:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+.theatre-arena .party-actor canvas,
+.theatre-arena .enemy-art{background-color:transparent!important}
+
+/* Illustrated people and enemies live directly in the scene.  Keep the
+   shared button skin from painting a rectangular panel behind their PNGs. */
+.curator-desk-npc,
+.curator-desk-npc:hover:not(:disabled),
+.reception-hub .hub-avatar{
+  background:transparent!important;
+  background-color:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+.reception-hub .hub-player-sheet{
+  background-color:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+.curator-desk-npc img,
+.reception-hub .hub-player-sheet,
+.theatre-arena .battle-sprite,
+.theatre-arena .enemy-art{
+  isolation:isolate;
+}
+
+/* Main lobby chrome: keep illustrated icons readable while muting their tiles. */
+.lobby-v2 .main-status{background:linear-gradient(180deg,#07101aee,#0a111ccb)!important;border-color:#88784f55!important}
+.lobby-v2 .player-profile,.lobby-v2 .resource-strip,.lobby-v2 #main-settings{
+  background-color:#0b1320dc!important;
+}
+.lobby-v2 .lobby-command-grid .lobby-medallion,
+.lobby-v2 .lobby-secondary .lobby-medallion,
+.lobby-v2 .lobby-left-rail button,
+.lobby-v2 .lobby-investigation,
+.lobby-v2 .mission-card{
+  background:linear-gradient(135deg,#151e2abf,#080e18e8)!important;
+  border-color:#81724e63!important;
+  box-shadow:inset 0 1px #d2bd7f18,0 5px 17px #0009!important;
+}
+.lobby-v2 .lobby-icon{filter:brightness(.88) saturate(.82) drop-shadow(0 3px 7px #000a)}
+.lobby-v2 button:hover .lobby-icon{filter:brightness(1.04) saturate(.9) drop-shadow(0 3px 8px #000b)!important}
+.main-hero-portrait{filter:brightness(.94) saturate(.94) drop-shadow(0 10px 18px #03040bcc)}
+
+/* Turn UI uses restrained ivory and gold, while combat effects stay untouched. */
+.turn-top,.party-status,.enemy-status,.battle-log,.turn-actions,
+.relic-card,.battle-supplies i,.turn-round,#tb-exit,#tb-help{
+  background-color:#09111ddd!important;
+  border-color:#8d7b5357!important;
+}
+.relic-card{filter:brightness(.91) saturate(.9)}
+.relic-card:hover:not(:disabled),.relic-card.card-selected{filter:brightness(1.04) saturate(.96)}
+.party-status .bar,.enemy-status .bar,.bar{background:#050914!important}
+
+/* Reduce bright typography while preserving hierarchy. */
+body:not([data-scene="splash"]) h1,
+body:not([data-scene="splash"]) h2,
+body:not([data-scene="splash"]) h3{
+  color:#e5dfd2;
+  font-family:'Yeowol Myeongjo','Noto Serif KR','Batang',serif;
+  font-weight:700;
+  letter-spacing:-.018em;
+}
+body:not([data-scene="splash"]) p,
+body:not([data-scene="splash"]) small{color:#9299a7}
+
+.turn-arena,.chronicle-page,.formation-page,.curator-gallery,.rpg-page,.reception-hub,
+.museum-main,dialog,button,input,select,textarea{
+  font-family:'Yeowol Myeongjo','Noto Serif KR','Batang',serif;
+  font-weight:480;
+}
+.turn-round b,.ap-orb b,.card-cost,.resource-pill small{
+  font-family:Georgia,'Times New Roman','Batang',serif;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+
+body:not([data-scene="splash"]) small,
+body:not([data-scene="splash"]) p{font-weight:350}
+body:not([data-scene="splash"]) button{font-weight:560;letter-spacing:-.01em}
+.main-hero-name h2,.curator-details h2,.archive-header h1,
+.battle-chapter h1,.chronicle-page h1{font-weight:750;letter-spacing:-.025em}
+
+
+/* Local, offline-safe Korean UI typography. */
+@font-face{font-family:'Yeowol Sans';src:url('./assets/fonts/NotoSansKR-VF.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+:root{--font-ui:'Yeowol Sans','Malgun Gothic',sans-serif;--font-title:'Yeowol Myeongjo','Batang',serif}
+body,body:not([data-scene="splash"]),button,input,select,textarea,p,small,label,span,li,td,th{font-family:var(--font-ui)!important;font-optical-sizing:auto}
+h1,h2,h3,h4,.splash-logo h1,.splash-logo h1 em,.title-main-menu button span,.door-plaque strong,.integrated-portal strong{font-family:var(--font-title)!important;font-weight:650}
+.door-plaque,.adventure-page .integrated-portal>span{box-sizing:border-box;width:260px;max-width:none;min-width:0;height:114px;padding:38px 29px 24px;gap:3px;align-content:center;justify-items:center;text-align:center;background:url('./assets/interface-v3/exhibition-nameplate-v1.png') center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#eee1c4;text-shadow:0 2px 4px #000}
+.door-plaque{top:-15px}.door-plaque small{font-size:8px;letter-spacing:1.4px;color:#a99bbb}.door-plaque strong,.adventure-page .integrated-portal strong{font-size:19px;letter-spacing:1px;line-height:1.35}.door-plaque em{font:500 10px var(--font-ui);color:#bbb2c9;line-height:1.4}.adventure-page .integrated-portal small{font-size:9px;letter-spacing:0;color:#bbb2c9}
+.concourse-door:hover .door-plaque,.concourse-door.focused .door-plaque,.integrated-portal:hover>span{filter:brightness(1.2) drop-shadow(0 0 8px #ad86de66)}
+.adventure-page button.integrated-portal,.adventure-page button.integrated-portal:hover,.adventure-page button.integrated-portal:focus,.adventure-page button.integrated-portal:active{transform:translateX(-50%)!important;transition:filter .2s;background:transparent!important}
+.integrated-portal>span{pointer-events:none}
+@media(max-width:720px){.door-plaque,.adventure-page .integrated-portal>span{width:195px;height:100px;padding:34px 22px 22px}.door-plaque strong,.adventure-page .integrated-portal strong{font-size:15px}.door-plaque em{font-size:9px}.door-plaque small{font-size:7px}}
+@media(max-height:550px) and (orientation:landscape){.door-plaque,.adventure-page .integrated-portal>span{width:220px;height:100px;padding:34px 24px 22px}.door-plaque strong,.adventure-page .integrated-portal strong{font-size:16px}}
+.door-plaque>small{display:none}.door-plaque strong{font-size:18px}.door-plaque em{font-size:9px}.door-plaque,.adventure-page .integrated-portal>span{padding-top:35px;padding-bottom:26px}
+
+/* Text is placed inside the painted enamel, never in the transparent frame margin. */
+.door-plaque,.adventure-page .integrated-portal>span{display:block!important;padding:0!important;overflow:visible}
+.door-plaque strong,.adventure-page .integrated-portal>span>strong{position:absolute;left:16%;right:16%;top:46%;transform:translateY(-50%);font:750 16px/1.2 var(--font-ui)!important;letter-spacing:.3px;white-space:nowrap;text-align:center;margin:0}
+.door-plaque em,.adventure-page .integrated-portal>span>small{position:absolute;left:15%;right:15%;top:60%;transform:translateY(-50%);font:450 9px/1.2 var(--font-ui)!important;letter-spacing:0;white-space:nowrap;text-align:center;margin:0}
+.door-plaque>small{display:none!important}
+body .museum-main *,body .reception-hub *,body .geumeum-title .title-main-menu *,body .geumeum-title .title-utility *,body .title-archive *{font-family:var(--font-ui)!important}
+.museum-main button strong,.museum-main button b,.museum-main button span,.reception-hub button strong{font-weight:750!important;letter-spacing:.2px}
+.geumeum-title .title-main-menu button span{font-weight:850!important;font-size:19px;letter-spacing:1px}.geumeum-title .title-main-menu button small{font-weight:450;letter-spacing:0}
+.geumeum-title .splash-logo{top:25%!important;width:45%!important;max-width:650px}.title-brand-logo{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 12px #0009)}.geumeum-title .splash-logo p{padding-left:8%;font-size:12px;letter-spacing:2px;color:#b9b0c9}
+body[data-scene=slots] .topbar{display:none}body[data-scene=slots] .app{max-width:none;padding:0}body[data-scene=slots] #screen{min-height:100dvh}
+body[data-scene=slots] #screen>.title-archive{position:relative;isolation:isolate;min-height:100dvh;width:100%;max-width:none;margin:0;padding:8vh 7vw 5vh;background:linear-gradient(90deg,#060811ed 0%,#080b15cd 55%,#080b1555),url('./assets/interface-v3/title-geumeum-gold-v2.png') center/cover!important;border:0;border-radius:0;box-shadow:none!important}
+.title-archive .archive-brand{width:260px;max-width:60vw;display:block;margin-bottom:20px}.title-archive>small{font-size:9px;letter-spacing:3px;color:#aaa0be}.title-archive h1{font:850 clamp(28px,3.5vw,48px)/1.2 var(--font-ui)!important;letter-spacing:-1px;margin:12px 0}.title-archive>p{font-size:12px}.title-archive #rpg-status{color:#a49bb5;font-size:11px}
+.title-archive .save-slots{width:min(100%,1000px);gap:15px;margin:25px 0}.title-archive .slot-card{position:relative;padding:24px;min-height:280px;background:linear-gradient(145deg,#202033d9,#0b1020dc)!important;border:1px solid #aaa0bd66!important;border-radius:2px;box-shadow:none!important;transition:border-color .2s,background .2s;overflow:hidden}.title-archive .slot-card:before{content:'';position:absolute;top:0;left:0;width:40px;height:2px;background:#bfa2e0}.title-archive .slot-card:hover{border-color:#d7c0ed!important;background:linear-gradient(145deg,#353045e6,#10172ae8)!important}.title-archive .slot-card h2{font-size:21px;font-weight:800;line-height:1.4;margin:18px 0 10px}.title-archive .slot-card p{font-size:12px;min-height:90px}.title-archive .slot-card>small{font-size:10px;letter-spacing:3px}.title-archive .slot-card button{border-radius:1px;font-size:12px;transform:none!important}.title-archive .slot-card .primary{background:#d4c3e5!important;color:#151220!important}.title-archive .backup-import{display:block;text-align:center;font-size:11px;padding:10px;border:1px solid #aaa0bd44;color:#b4a8c4;cursor:pointer}.title-archive .backup-import input{display:block;width:100%;max-width:100%;font-size:10px;margin-top:7px;color:#9e93b3}.title-archive #slots-back{background:transparent;border:0;border-bottom:1px solid #aa92c166;border-radius:0;padding:10px 0;font-size:12px;transform:none}
+@media(max-width:720px){.door-plaque strong,.adventure-page .integrated-portal>span>strong{font-size:13px!important}.door-plaque em,.adventure-page .integrated-portal>span>small{font-size:7px!important}.geumeum-title .splash-logo{width:86%!important;top:23%!important}.title-archive .save-slots{grid-template-columns:1fr}.title-archive .slot-card{min-height:0;padding:20px}.title-archive .slot-card p{min-height:0}.title-archive .archive-brand{width:210px}}
+@media(max-height:550px) and (orientation:landscape){.geumeum-title .splash-logo{top:18%!important;width:43%!important}.title-archive .archive-brand{width:170px;margin-bottom:6px}body[data-scene=slots] #screen>.title-archive{padding:20px 5vw}.title-archive h1{font-size:27px!important}.title-archive .slot-card{padding:15px;min-height:0}.title-archive .slot-card p{font-size:10px;min-height:60px}.title-archive .save-slots{margin:12px 0}.title-archive>p{margin:6px 0}}
+
+.title-archive .backup-import{position:relative;overflow:hidden;min-height:38px}.title-archive .backup-import input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.title-archive .backup-import:focus-within{outline:2px solid #c2a8e1;outline-offset:2px}.title-archive h1,.title-archive .slot-card h2{color:#eee8f5!important}.title-archive .slot-card p{color:#bdb5cb!important}
+
+/* A single accessible screen-wide entry target; utilities remain independent. */
+body[data-scene=splash] .geumeum-title .splash-logo{top:auto!important;bottom:18%!important;left:6%!important;width:44%!important;max-width:650px;pointer-events:none;z-index:3}.geumeum-title .splash-logo p{margin-top:0;font-size:11px;letter-spacing:3px;color:#b9adc9}
+body .geumeum-title button.title-touch-start,body .geumeum-title button.title-touch-start:hover,body .geumeum-title button.title-touch-start:active{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;transform:none!important;filter:none!important;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-left:9.5%;padding-bottom:10%;color:#e8def4}
+.title-touch-start>span{font:650 16px/1.5 var(--font-ui);letter-spacing:3px;text-shadow:0 2px 8px #000;animation:title-invitation 2.8s ease-in-out infinite}.title-touch-start>small{font:450 8px/1.5 var(--font-ui);letter-spacing:4px;margin-top:8px;color:#a99ab9}.title-touch-start:focus-visible{outline:2px solid #bca5d4!important;outline-offset:-12px}.geumeum-title .title-utility{z-index:5}.geumeum-title .splash-foot{pointer-events:none}
+.geumeum-title:after{content:'';position:absolute;pointer-events:none;z-index:1;left:9.5%;bottom:7%;width:28%;height:1px;background:linear-gradient(90deg,#b29ac055,transparent)}
+@keyframes title-invitation{50%{opacity:.4}}@media(prefers-reduced-motion:reduce){.title-touch-start>span{animation:none}}
+.title-archive .archive-actions{display:flex;justify-content:space-between;align-items:center;gap:20px;width:min(100%,1000px);height:auto;margin:24px 0 0;padding:0;border-top:1px solid #ad93c32b}.title-archive #slots-exit{background:transparent!important;border:0;border-radius:0;padding:13px 0;color:#b5a6c4;font-size:12px;transform:none}.title-archive #slots-exit:hover{color:#f2e6ff}.title-archive #slots-exit span{margin-left:10px}
+@media(max-width:650px){body[data-scene=splash] .geumeum-title .splash-logo{left:5%!important;width:88%!important;bottom:23%!important}.geumeum-title .splash-logo p{font-size:10px;letter-spacing:2px}body .geumeum-title button.title-touch-start{padding-left:12%;padding-bottom:22%}.geumeum-title:after{left:12%;bottom:15%;width:50%}.title-touch-start>span{font-size:14px}.title-archive .archive-actions{margin-bottom:15px}}
+@media(max-height:550px) and (orientation:landscape){body[data-scene=splash] .geumeum-title .splash-logo{bottom:23%!important;width:43%!important}body .geumeum-title button.title-touch-start{padding-bottom:9%;padding-left:9.5%}.geumeum-title .splash-logo p{display:none}.title-touch-start>span{font-size:13px}.title-touch-start>small{margin-top:3px}.title-archive .archive-actions{margin-top:12px}}
+
+/* Museum brass palette shared by the title, archives and main lobby. */
+:root{--title-gold:#d7ba80;--title-gold-bright:#f1ddb0;--title-gold-muted:#ac9d80}
+.geumeum-title .title-utility button{background:#151512cc!important;border-color:#b99b604d!important;color:var(--title-gold)!important}.geumeum-title .title-utility button i,.geumeum-title .title-utility button span{color:var(--title-gold)!important}.geumeum-title .title-utility button:hover{background:#30291dcc!important;filter:brightness(1.15)!important}
+body .geumeum-title button.title-touch-start{color:var(--title-gold-bright)}.title-touch-start>small{color:var(--title-gold-muted)!important}.title-touch-start:focus-visible{outline-color:var(--title-gold)!important}.geumeum-title:after{background:linear-gradient(90deg,#d7ba8055,transparent)}.geumeum-title .splash-foot{color:#9b8f77}
+.title-archive .slot-card{background:linear-gradient(145deg,#242219d9,#0b1018e8)!important;border-color:#ad945b66!important}.title-archive .slot-card:hover{background:linear-gradient(145deg,#353022e6,#11151ee8)!important;border-color:#dbc28a!important}.title-archive .slot-card:before{background:var(--title-gold)}.title-archive .slot-card .primary{background:linear-gradient(120deg,#e3c995,#bfa174)!important;color:#201c14!important}.title-archive .slot-card .primary:hover{background:#f1ddb0!important}
+.title-archive>small,.title-archive .slot-card>small{color:var(--title-gold)!important}.title-archive #rpg-status,.title-archive>p{color:#b9ae97!important}.title-archive h1,.title-archive .slot-card h2{color:#f0e7d4!important}.title-archive .slot-card p{color:#bdb5a5!important}.title-archive .backup-import{color:#c6b58f!important;border-color:#ad945b55!important}.title-archive .backup-import:focus-within{outline-color:var(--title-gold)}.title-archive .archive-actions{border-color:#ad945b33}.title-archive #slots-back{border-color:#ad945b66;color:#d6c19a}.title-archive #slots-exit{color:#c6b58f}.title-archive #slots-exit:hover{color:#f1ddb0}
+.door-plaque em,.adventure-page .integrated-portal small{color:#c2b79e}.concourse-door:hover .door-plaque,.concourse-door.focused .door-plaque,.integrated-portal:hover>span{filter:brightness(1.2) drop-shadow(0 0 8px #c3a36566)}
+
+/* Anchor title and invitation to viewport height, not percentage padding (which uses width). */
+body[data-scene=splash] .geumeum-title .splash-logo{left:7%!important;bottom:24%!important;width:36%!important;max-width:560px}
+.geumeum-title .title-brand-logo{filter:saturate(.64) brightness(.85) contrast(.96) drop-shadow(0 3px 9px #0007);opacity:.94}
+body .geumeum-title button.title-touch-start,body .geumeum-title button.title-touch-start:hover,body .geumeum-title button.title-touch-start:active{padding:0!important;display:block}
+.title-touch-start>span{position:absolute;left:9%;bottom:12vh;font-size:14px;font-weight:500;letter-spacing:2px;color:#dfd4be}
+.title-touch-start>small{position:absolute;left:9%;bottom:9vh;margin:0;font-size:8px;letter-spacing:3px;color:#b5a789!important}
+.geumeum-title:after{left:9%;bottom:6vh;width:23%;opacity:.5}.geumeum-title .title-utility button{background:#0e1014a8!important;border-color:#b99b6033!important}.geumeum-title .title-utility button i,.geumeum-title .title-utility button span{color:#bda97c!important}
+@media(max-width:650px){body[data-scene=splash] .geumeum-title .splash-logo{left:7%!important;width:82%!important;bottom:29%!important}.title-touch-start>span{left:12%;bottom:18vh;font-size:13px}.title-touch-start>small{left:12%;bottom:15vh}.geumeum-title:after{left:12%;bottom:11vh;width:42%}}
+@media(max-height:550px) and (orientation:landscape){body[data-scene=splash] .geumeum-title .splash-logo{left:7%!important;width:36%!important;bottom:27%!important}.title-touch-start>span{bottom:12vh;font-size:12px}.title-touch-start>small{bottom:7vh;font-size:7px}.geumeum-title:after{bottom:4vh}}
+
+body[data-scene=splash] .geumeum-title .splash-logo{width:39.5%!important;max-width:610px}.geumeum-title .title-utility{gap:12px}.geumeum-title .title-utility button{width:78px;height:82px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#0b1015a8!important;border:1px solid #b99b6033!important;border-radius:4px}.geumeum-title .title-utility button img{width:48px;height:48px;object-fit:contain;filter:saturate(.65) brightness(.95);pointer-events:none}.geumeum-title .title-utility button span{font-size:10px}.geumeum-title .title-utility button:hover img{filter:saturate(.8) brightness(1.15)}
+@media(max-width:650px){body[data-scene=splash] .geumeum-title .splash-logo{width:86%!important;left:5%!important}.geumeum-title .title-utility{gap:6px}.geumeum-title .title-utility button{width:59px;height:64px!important}.geumeum-title .title-utility button img{width:37px;height:37px}.geumeum-title .title-utility button span{font-size:8px}}
+@media(max-height:550px) and (orientation:landscape){body[data-scene=splash] .geumeum-title .splash-logo{width:39%!important}.geumeum-title .title-utility button{width:66px;height:64px!important}.geumeum-title .title-utility button img{width:37px;height:37px}}
+
+.geumeum-title .title-brand-logo{filter:brightness(.96) saturate(.65) drop-shadow(0 3px 10px #0008);opacity:.95}.title-archive .archive-brand{filter:brightness(.94) saturate(.7)}
